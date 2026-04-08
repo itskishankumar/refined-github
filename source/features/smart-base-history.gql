@@ -1,0 +1,16 @@
+query SmartBasePrHistory($owner: String!, $name: String!) {
+	repository(owner: $owner, name: $name) {
+		pullRequests(
+			states: [OPEN, MERGED]
+			first: 100
+			orderBy: {field: UPDATED_AT, direction: DESC}
+		) {
+			nodes {
+				number
+				baseRefName
+				headRefName
+				updatedAt
+			}
+		}
+	}
+}
